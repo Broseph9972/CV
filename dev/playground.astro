@@ -1,0 +1,98 @@
+---
+import "../src/styles/global.css";
+import "@fontsource/noto-sans/700.css";
+import "@fontsource/noto-sans-jp/700.css";
+import "@fontsource/noto-sans-kr/700.css";
+import "@fontsource/noto-sans-arabic/700.css";
+import "@fontsource/noto-sans-sc/700.css";
+import "@fontsource/noto-sans-devanagari/700.css";
+import "@fontsource/noto-sans-hebrew/700.css";
+import "@fontsource/noto-sans-thai/700.css";
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Font playground</title>
+</head>
+<body>
+<main>
+  <header>JOSEPH.CV / FONT PLAYGROUND <a href={import.meta.env.BASE_URL + (import.meta.env.BASE_URL.endsWith("/") ? "" : "/")}>Home ↗</a></header>
+  <fieldset>
+    <legend>Animation</legend>
+    <label><input type="radio" name="mode" value="fonts" checked /> Fonts</label>
+    <label><input type="radio" name="mode" value="name" /> Name only</label>
+    <label><input type="radio" name="mode" value="full" /> Full greeting</label>
+  </fieldset>
+  <section class="hero-text">
+    <h1 aria-label="Yo. I'm Joseph."><span id="line" aria-hidden="true">Yo. I'm <bdi id="name">Joseph</bdi>.</span></h1>
+  </section>
+  <div class="row"><span id="face"></span><span id="time"></span></div>
+  <div class="track">
+    <canvas id="segments" height="32"></canvas>
+    <input id="seek" aria-label="Scrub animation" type="range" min="0" step="any" value="0" />
+  </div>
+  <div class="buttons">
+    <button id="replay">↻ Replay</button>
+    <button id="pause">Pause</button>
+    <label><input id="loop" type="checkbox" /> Loop</label>
+  </div>
+  <div class="controls">
+    <div class="control">
+      <label for="growth">Growth</label>
+      <input id="growth-slider" aria-label="Growth slider" type="range" min="0" max="2.52" step="any" value="1.26" />
+      <input id="growth" type="number" required min="0" step="any" value="1.26" />
+    </div>
+    <div class="control">
+      <label for="duration">Time (ms)</label>
+      <input id="duration-slider" aria-label="Time (ms) slider" type="range" min="0" max="7000" step="any" value="3500" />
+      <input id="duration" type="number" required min="0" step="any" value="3500" />
+    </div>
+    <div class="control">
+      <label for="count">Swaps</label>
+      <input id="count-slider" aria-label="Swaps slider" type="range" min="1" max="18" step="1" value="9" />
+      <input id="count" type="number" required min="1" step="1" value="9" />
+    </div>
+  </div>
+  <p>Type any nonnegative growth or duration. The sliders expand as you go. Counts above nine repeat the sequence. Growth below 1 speeds up the swaps.</p>
+  <div class="row"><button id="reset">Reset</button><button id="copy">Copy settings</button></div>
+  <pre id="settings"></pre>
+</main>
+</body>
+</html>
+
+<style>
+  body { margin:0; background:var(--background); color:var(--text); font: 16px/1.4 system-ui; accent-color:var(--accent-secondary); }
+  main { width:min(680px,90%); margin:5vh auto; }
+  header,.row,.buttons { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  header,.row,output { font: bold 14px monospace }
+  a {color:inherit}
+  fieldset {display:flex; border:0; gap:8px; margin:24px 0 0; padding:0}
+  legend {position:absolute; width:1px; height:1px; overflow:hidden}
+  fieldset label {cursor:pointer; flex:1; text-align:center; padding:10px 3px; border-radius:8px; background:var(--background-secondary); font-size:clamp(13px,3vw,16px)}
+  fieldset input {position:absolute; opacity:0; width:1px}
+  fieldset label:has(:checked) {color:white; background:var(--accent-secondary)}
+  label:has(:focus-visible) {outline:2px solid var(--text); outline-offset:3px}
+  section {display:grid; place-items:center; overflow:hidden; min-height:clamp(140px,26vh,280px)}
+  h1 {font:700 clamp(22px,10vw,78px)/1.55 "Noto Sans",sans-serif; margin:0; white-space:nowrap; position:relative}
+  #line {display:inline-block}
+  #name {display:inline-block; position:relative}
+  :global(#sample) {position:absolute; width:max-content; top:50%; left:50%; transform-origin:center; pointer-events:none}
+  .track {position:relative; margin:18px 0}
+  #segments {width:100%;display:block; height:32px; background:#bccbd5; border-radius:6px; overflow:hidden}
+  #seek {position:absolute; inset:0; width:100%; height:100%; margin:0; appearance:none; background:transparent; cursor:ew-resize}
+  #seek::-webkit-slider-thumb {appearance:none; background:var(--text); width:3px; height:42px}
+  #seek::-moz-range-thumb {background:var(--text); width:3px; height:42px}
+  .buttons {justify-content:flex-start}
+  .buttons label {margin-left:auto}
+  button {border:1px solid #a3b4c0; background:var(--background-secondary); color:inherit; padding:10px 16px; border-radius:8px; cursor:pointer; font:inherit}
+  #replay {background:var(--text); color:white}
+  .controls {display:grid; gap:18px; margin-top:28px; padding-top:24px; border-top:1px solid #a3b4c0}
+  .control {display:grid; grid-template-columns:84px minmax(0,1fr) 30%; align-items:center}
+  input {min-width:0}
+  input[type=number] {padding:6px; border:1px solid #a3b4c0; border-radius:5px; font:14px monospace}
+  p {color:var(--text-muted); font-size:14px}
+  pre {white-space:pre-wrap}
+</style>
+<script src="./preview.ts"></script>

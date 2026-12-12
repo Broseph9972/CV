@@ -10,6 +10,7 @@
 
 
 .hero {
+    padding: 12rem;
     background-color: var(--background);
     display: flex;
 }

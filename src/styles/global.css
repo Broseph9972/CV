@@ -1,0 +1,15 @@
+:root {
+  --background: #E3E9EE;
+  --background-secondary: #F4F6F8;
+  --accent: #FF5C14;
+  --accent-secondary: #B83B00;
+  --text: #17212B;
+  --text-muted: #526475;
+}
+
+
+
+.hero {
+    background-color: var(--background);
+    display: flex;
+}

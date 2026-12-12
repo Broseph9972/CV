@@ -10,7 +10,13 @@
 
 
 .hero {
-    padding: 12rem;
+    padding: 12rem min(12rem, 10vw);
     background-color: var(--background);
     display: flex;
+    flex-wrap: wrap;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
 }

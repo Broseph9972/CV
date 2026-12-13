@@ -5,9 +5,12 @@
   --accent-secondary: #B83B00;
   --text: #17212B;
   --text-muted: #526475;
+  --font-main: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
-
+body {
+    font-family: var(--font-main);
+}
 
 .hero {
     padding: 12rem min(12rem, 10vw);

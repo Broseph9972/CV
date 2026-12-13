@@ -1,5 +1,6 @@
 ---
 import "../src/styles/global.css";
+import { settings } from "../src/scripts/greeting";
 import "@fontsource/noto-sans/700.css";
 import "@fontsource/noto-sans-jp/700.css";
 import "@fontsource/noto-sans-kr/700.css";
@@ -41,21 +42,21 @@ import "@fontsource/noto-sans-thai/700.css";
   <div class="controls">
     <div class="control">
       <label for="growth">Growth</label>
-      <input id="growth-slider" aria-label="Growth slider" type="range" min="0" max="2.52" step="any" value="1.26" />
-      <input id="growth" type="number" required min="0" step="any" value="1.26" />
+      <input id="growth-slider" aria-label="Growth slider" type="range" min="0" max={settings.growth * 2} step="any" value={settings.growth} />
+      <input id="growth" type="number" required min="0" step="any" value={settings.growth} />
     </div>
     <div class="control">
       <label for="duration">Time (ms)</label>
-      <input id="duration-slider" aria-label="Time (ms) slider" type="range" min="0" max="7000" step="any" value="3500" />
-      <input id="duration" type="number" required min="0" step="any" value="3500" />
+      <input id="duration-slider" aria-label="Time (ms) slider" type="range" min="0" max={settings.duration * 2} step="any" value={settings.duration} />
+      <input id="duration" type="number" required min="0" step="any" value={settings.duration} />
     </div>
     <div class="control">
       <label for="count">Swaps</label>
-      <input id="count-slider" aria-label="Swaps slider" type="range" min="1" max="18" step="1" value="9" />
-      <input id="count" type="number" required min="1" step="1" value="9" />
+      <input id="count-slider" aria-label="Swaps slider" type="range" min="1" max={settings.fontCount * 2} step="1" value={settings.fontCount} />
+      <input id="count" type="number" required min="1" step="1" value={settings.fontCount} />
     </div>
   </div>
-  <p>Type any nonnegative growth or duration. The sliders expand as you go. Counts above nine repeat the sequence. Growth below 1 speeds up the swaps.</p>
+  <p>Type any nonnegative growth or duration. The sliders expand as you go. The six fonts or nine languages repeat as needed. Growth below 1 speeds up the swaps.</p>
   <div class="row"><button id="reset">Reset</button><button id="copy">Copy settings</button></div>
   <pre id="settings"></pre>
 </main>

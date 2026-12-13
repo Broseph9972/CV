@@ -1,20 +1,6 @@
-// Replace these temporary fonts in order. The final font comes from your CSS.
-const fonts = [
-  "Impact, sans-serif",
-  "Georgia, serif",
-  "Courier New, monospace",
-  "Comic Sans MS, cursive",
-  "Arial Black, sans-serif",
-  "Palatino Linotype, serif",
-  "Consolas, monospace",
-  "Trebuchet MS, sans-serif",
-  "Segoe Print, cursive",
-];
-
-const duration = 3500;
-const growth = 1.26;
-// Sum of the exponential delays should equal duration.
-const firstDelay = duration * (growth - 1) / (growth ** fonts.length - 1);
+import { fonts, loadFonts, settings } from "./greeting";
+const { duration, growth, fontCount } = settings;
+const firstDelay = duration * (growth - 1) / (growth ** fontCount - 1);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function cycleFonts(heading: HTMLElement) {
@@ -42,8 +28,9 @@ function cycleFonts(heading: HTMLElement) {
   });
   heading.replaceChildren(...words.map(word => typeof word === "string" ? word : word.slot));
 
+  const started = performance.now();
   function show(index: number) {
-    if (index >= fonts.length || reducedMotion.matches) {
+    if (index >= fontCount || reducedMotion.matches) {
       heading.replaceChildren(...original);
       return;
     }
@@ -51,7 +38,7 @@ function cycleFonts(heading: HTMLElement) {
     for (const word of words) {
       if (typeof word === "string") continue;
       const { label, preview } = word;
-      preview.style.fontFamily = fonts[index];
+      preview.style.fontFamily = fonts[index % fonts.length];
       preview.style.transform = "none";
       const target = label.getBoundingClientRect();
       const size = preview.getBoundingClientRect();
@@ -60,10 +47,14 @@ function cycleFonts(heading: HTMLElement) {
       const y = target.height / size.height;
       preview.style.transform = `translateY(-50%) scale(${x}, ${y})`;
     }
-    setTimeout(() => show(index + 1), firstDelay * growth ** index);
+    // Schedule from the start so rendering time doesn't accumulate.
+    const end = firstDelay * (growth ** (index + 1) - 1) / (growth - 1);
+    setTimeout(() => show(index + 1), end - (performance.now() - started));
   }
   show(0);
 }
 
 const greeting = document.querySelector<HTMLElement>(".hero-text h1");
-if (greeting && !reducedMotion.matches) cycleFonts(greeting);
+if (greeting && !reducedMotion.matches) {
+  loadFonts().then(() => cycleFonts(greeting));
+}

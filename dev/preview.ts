@@ -1,16 +1,4 @@
-export {};
-// Replace these temporary fonts in order. The final font comes from your CSS.
-const fonts = [
-  "Impact, sans-serif",
-  "Georgia, serif",
-  "Courier New, monospace",
-  "Comic Sans MS, cursive",
-  "Arial Black, sans-serif",
-  "Palatino Linotype, serif",
-  "Consolas, monospace",
-  "Trebuchet MS, sans-serif",
-  "Segoe Print, cursive",
-];
+import { fonts, loadFonts, settings } from "../src/scripts/greeting";
 
 const input = (id: string) => document.querySelector<HTMLInputElement>("#" + id)!;
 const el = (id: string) => document.getElementById(id)!;
@@ -31,7 +19,7 @@ const greetings = [
 ];
 const family = (suffix: string) => suffix ? `"Noto Sans ${suffix}", "Noto Sans", sans-serif` : '"Noto Sans", sans-serif';
 const modes = document.querySelectorAll<HTMLInputElement>('input[name="mode"]');
-let mode = "fonts";
+let mode = settings.mode;
 const line = el("line"), nameSlot = el("name");
 const sample = document.createElement("bdi");
 sample.id = "sample";
@@ -188,7 +176,7 @@ el("pause").onclick = () => frame ? stop() : play(seek.value === seek.max ? 0 : 
 loop.onchange = () => { if (loop.checked && !frame) play(); };
 el("reset").onclick = () => {
   for (const field of controls) { field.value = field.defaultValue; sync(field); }
-  mode = "fonts";
+  mode = settings.mode;
   modes[0].checked = true;
   loop.checked = false;
   update();
@@ -208,6 +196,7 @@ for (const radio of modes) radio.onchange = () => {
 // Load just the Unicode ranges used by the greetings before the first swap.
 el("face").textContent = "Loading preview…";
 Promise.allSettled([
+  loadFonts(),
   document.fonts.load('700 48px "Noto Sans"', english),
   ...greetings.map(([, , suffix, , greeting]) =>
     document.fonts.load("700 48px " + family(suffix), greeting)),
